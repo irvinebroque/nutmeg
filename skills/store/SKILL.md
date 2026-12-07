@@ -93,8 +93,16 @@ project/
 | Platform | Notes |
 |----------|-------|
 | GitHub Pages | Free. Good for static charts (D3, matplotlib exports) |
+| Cloudflare Workers | Free tier. Global [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) + optional backend/API routes, Git deploys via [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), or CLI deploy with [`cf`](https://developers.cloudflare.com/cf/) |
 | Cloudflare Pages | Free. Faster, more features than GH Pages |
 | Vercel | Free tier. Good for Next.js/Astro sites |
+
+To deploy a static site or chart output folder to Cloudflare Workers with the [`cf` CLI](https://developers.cloudflare.com/cf/) (`npm install --global cf` or `npx cf`):
+
+- **Auto-configure a project** (Vite apps or projects with a static output directory): run `cf init .` to detect the framework or output directory and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) (ensure `"type": "module"` in existing `package.json` files), then preview locally with `cf dev` and deploy with `cf deploy`.
+- **Deploy a static output folder directly** (exported charts in `outputs/`, or built output from Astro, Observable Framework, Quarto, or Vite in `dist/`): build first if needed, then run `cf deploy ./dist` (or `cf deploy ./outputs`) — no config file required.
+- **Deploy from Git**: connect the repository with [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which auto-configures repositories without a config file.
+- **Next.js on Cloudflare Workers**: use [`vinext`](https://vinext.dev/) ([Next.js on Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/)), or deploy static exports (`out/`) with `cf deploy ./out`.
 
 ### Sharing data
 
@@ -131,6 +139,6 @@ manifest and the environment (lockfiles, or the Python version and package list)
 Based on the user's `.nutmeg.user.md` goals, flag costs:
 
 - **Exploration/learning:** Everything can be free. StatsBomb open data + Jupyter/Colab + GitHub Pages.
-- **Content creation:** Streamlit Community Cloud is free. Cloudflare Pages is free.
+- **Content creation:** Streamlit Community Cloud is free. Cloudflare Workers (free tier) and Cloudflare Pages are free.
 - **Professional:** Budget for commercial data access. Provider pricing is negotiated, so do not quote a figure.
 - **Product:** Database hosting ($7-50/mo), consider data licensing costs separately.
